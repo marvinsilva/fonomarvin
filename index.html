@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marvin Azevedo Silva | Fonoaudiólogo em disfagia, Porto Alegre</title>
+<meta name="description" content="Fonoaudiólogo especializado em disfagia em adultos e idosos. Atendimento presencial em Moinhos de Vento e domiciliar em Porto Alegre.">
+<meta property="og:title" content="Marvin Azevedo Silva | Fonoaudiólogo em disfagia">
+<meta property="og:description" content="Avaliação e reabilitação da deglutição em adultos e idosos. Presencial e domiciliar em Porto Alegre.">
+<meta property="og:image" content="img/marvin.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/laringe.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12242b; --mute:#4b5f66; --paper:#f7f9f8; --wash:#eaf0ed; --line:#d3dcd8;
+  --green:#21594a; --green-d:#174236;
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(247,249,248,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:40px;width:auto}
+.brand b{display:block;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.15}
+.brand span{display:block;font-size:13px;color:var(--mute)}
+nav{display:flex;align-items:center;gap:26px;font-size:15px}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:13px 22px;border-radius:999px;transition:background .2s}
+.btn:hover{background:var(--green-d)}
+nav .btn{color:#fff;padding:10px 18px;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px;fill:currentColor}
+
+/* hero */
+.hero{padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5.2vw,56px);line-height:1.08;letter-spacing:-.015em;max-width:15ch}
+.lead{margin-top:22px;font-size:19px;color:var(--mute);max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.where{margin-top:28px;font-size:15px;color:var(--mute);max-width:46ch}
+.photo{position:relative}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;border-radius:200px 200px 6px 6px}
+.photo::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1.5px solid var(--green);border-radius:200px 200px 6px 6px;z-index:-1}
+
+/* sections */
+section{padding:84px 0}
+.alt{background:var(--wash)}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.6vw,38px);line-height:1.15;letter-spacing:-.01em;max-width:20ch}
+.intro{margin-top:16px;color:var(--mute);max-width:58ch}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.split .draw{justify-self:center}
+.split .draw img{width:min(300px,70vw);opacity:.9}
+.signs{margin-top:26px;list-style:none;padding:0;display:grid;gap:12px}
+.signs li{padding-left:28px;position:relative}
+.signs li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:1.5px;background:var(--green)}
+.note{margin-top:22px;font-size:15px;color:var(--mute);max-width:58ch}
+
+.how{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1.5px solid var(--ink)}
+.how div{padding:24px 28px 0 0}
+.how div+div{padding-left:28px;border-left:1px solid var(--line)}
+h3{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.25}
+.how p{margin-top:10px;color:var(--mute);font-size:16px}
+
+.modes{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.modes h3{font-size:19px}
+.modes p{margin-top:6px;color:var(--mute);font-size:16px}
+
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.about p+p{margin-top:16px}
+.cred{list-style:none;padding:0;margin-top:26px;border-top:1px solid var(--line)}
+.cred li{padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.cred small{display:block;color:var(--mute);font-size:14px}
+
+/* contact */
+.contact{background:var(--ink);color:#f1f5f3}
+.contact h2{color:#fff}
+.contact .intro{color:#b8c8c2}
+.channels{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.channels a,.channels div{display:block;text-decoration:none}
+.channels .k{display:block;font-size:14px;color:#9fb3ac;margin-bottom:4px}
+.channels .v{font-size:18px;word-break:break-word}
+.channels a .v{border-bottom:1px solid #5d7a71;display:inline;padding-bottom:1px}
+.channels a:hover .v{border-color:#fff}
+.place{margin-top:44px;padding-top:28px;border-top:1px solid #34484f;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:flex-start}
+.place p{max-width:48ch;font-size:16px;color:#d5e0dc}
+.place a{color:#fff}
+.contact .btn{background:#fff;color:var(--ink)}
+.contact .btn:hover{background:var(--wash)}
+footer{padding:26px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+/* mobile whatsapp */
+.fab{display:none}
+
+@media (max-width:860px){
+  nav a:not(.btn){display:none}
+  .hero .wrap,.split,.about{grid-template-columns:1fr;gap:40px}
+  .photo{max-width:380px}
+  .split .draw{order:-1;justify-self:start}
+  .how{grid-template-columns:1fr}
+  .how div,.how div+div{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .modes,.channels{grid-template-columns:1fr}
+  section{padding:60px 0}
+  .fab{display:flex;position:fixed;right:16px;bottom:16px;z-index:20;box-shadow:0 6px 18px rgba(18,36,43,.28)}
+  .brand span{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#inicio" aria-label="Início">
+      <img src="img/laringe.png" alt="">
+      <div><b>Marvin Azevedo Silva</b><span>Fonoaudiólogo, disfagia em adultos e idosos</span></div>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#disfagia">Disfagia</a>
+      <a href="#atendimento">Atendimento</a>
+      <a href="#sobre">Sobre</a>
+      <a class="btn" href="https://wa.me/5551992595699" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Comer e beber com segurança e conforto.</h1>
+      <p class="lead">Sou fonoaudiólogo e atuo na avaliação e reabilitação da disfagia em adultos e idosos, com atendimento presencial e domiciliar em Porto Alegre.</p>
+      <div class="cta">
+        <a class="btn" href="https://wa.me/5551992595699" target="_blank" rel="noopener">
+          Chamar no WhatsApp
+        </a>
+        <a class="btn ghost" href="#contato">Ver outros contatos</a>
+      </div>
+      <p class="where">Presencial na clínica Well Place, em Moinhos de Vento, e na casa do paciente.</p>
+    </div>
+    <div class="photo">
+      <img src="img/marvin.jpg" alt="Marvin Azevedo Silva, fonoaudiólogo, sentado em uma escada segurando o canudo de formatura" width="900" height="1350" fetchpriority="high">
+    </div>
+  </div>
+</div>
+
+<section id="disfagia" class="alt">
+  <div class="wrap split">
+    <div>
+      <h2>O que é disfagia</h2>
+      <p class="intro">É a dificuldade para mastigar ou engolir alimentos, líquidos e até a própria saliva. Pode aparecer depois de um AVC, em doenças neurológicas, com o envelhecimento, após internações prolongadas ou intubação, e em tratamentos de cabeça e pescoço.</p>
+      <ul class="signs">
+        <li>Tosse ou engasgo ao comer ou beber</li>
+        <li>Voz com aspecto molhado depois de engolir</li>
+        <li>Refeições muito demoradas ou recusa de alimentos</li>
+        <li>Perda de peso sem causa clara</li>
+        <li>Pneumonias de repetição</li>
+        <li>Sensação de comida parada na garganta</li>
+      </ul>
+      <p class="note">Se você reconhece algum desses sinais em você ou em alguém da família, vale uma avaliação fonoaudiológica. A disfagia não tratada pode levar a desnutrição, desidratação e infecções respiratórias.</p>
+    </div>
+    <div class="draw"><img src="img/laringe.png" alt="Desenho em traço da laringe e da traqueia" width="300" height="375" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="atendimento">
+  <div class="wrap">
+    <h2>Como é o atendimento</h2>
+    <p class="intro">Cada plano é construído a partir da avaliação, da rotina e dos objetivos do paciente, em conversa com a família, os cuidadores e a equipe de saúde.</p>
+    <div class="how">
+      <div><h3>Avaliação da deglutição</h3><p>Análise clínica da mastigação e da deglutição, com definição da consistência de alimentos e líquidos mais segura e indicação de exames complementares quando necessário.</p></div>
+      <div><h3>Reabilitação</h3><p>Exercícios e estratégias para recuperar ou compensar a função de deglutição, ajustados a cada fase do tratamento.</p></div>
+      <div><h3>Orientação a famílias e cuidadores</h3><p>Instruções práticas sobre postura, oferta de alimentos, preparo das refeições e sinais de alerta para o dia a dia.</p></div>
+    </div>
+    <div class="modes">
+      <div><h3>Presencial</h3><p>Na clínica Well Place, em Moinhos de Vento, com horário marcado.</p></div>
+      <div><h3>Domiciliar</h3><p>Atendimento na casa do paciente, em ambiente conhecido e com o cuidador por perto.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre" class="alt">
+  <div class="wrap about">
+    <div>
+      <h2>Sobre mim</h2>
+      <ul class="cred">
+        <li>Fonoaudiólogo<small>Graduado em Fonoaudiologia</small></li>
+        <li>Residência multiprofissional em Adulto Crítico, Hospital de Clínicas de Porto Alegre<small>Área de adulto crítico, em fase de conclusão</small></li>
+        <li>Especialista em disfagia<small>Título concedido pela residência</small></li>
+      </ul>
+    </div>
+    <div>
+      <p>Na residência, acompanho pacientes adultos e idosos em estado grave que precisam retomar a alimentação com segurança.</p>
+      <p>Levo essa experiência hospitalar para o consultório e para o domicílio: avaliação criteriosa, linguagem clara com o paciente e a família, e decisões baseadas em evidências.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="contact">
+  <div class="wrap">
+    <h2>Fale comigo</h2>
+    <p class="intro">Para agendar uma avaliação ou tirar dúvidas, o caminho mais rápido é o WhatsApp.</p>
+    <div class="channels">
+      <a href="https://wa.me/5551992595699" target="_blank" rel="noopener"><span class="k">WhatsApp</span><span class="v">(51) 99259-5699</span></a>
+      <a href="mailto:marvinazevedosilva@gmail.com"><span class="k">Email</span><span class="v">marvinazevedosilva@gmail.com</span></a>
+      <a href="https://instagram.com/fonomarvin/" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">@fonomarvin</span></a>
+    </div>
+    <div class="place">
+      <p><strong>Clínica Well Place</strong><br>R. 24 de Outubro, 946, sala 205<br>Moinhos de Vento, Porto Alegre, RS, 90510-000</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=R.+24+de+Outubro,+946,+Porto+Alegre,+RS" target="_blank" rel="noopener">Abrir no mapa</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Marvin Azevedo Silva, fonoaudiólogo. Porto Alegre, RS.</span>
+    <span>Foto: Greice Alana Scheibler</span>
+  </div>
+</footer>
+
+<a class="btn fab" href="https://wa.me/5551992595699" target="_blank" rel="noopener">WhatsApp</a>
+</body>
+</html>
