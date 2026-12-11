@@ -121,6 +121,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
 </head>
 <body>
 
@@ -236,5 +243,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </footer>
 
 <a class="btn fab" href="https://wa.me/5551992595699" target="_blank" rel="noopener">WhatsApp</a>
+
+  <div id="aviso-cookies" style="display:none;position:fixed;bottom:12px;left:12px;right:12px;max-width:420px;background:rgba(34,34,34,0.75);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;padding:10px 14px;border-radius:10px;font:13px/1.4 sans-serif;z-index:999;align-items:center;gap:12px;">
+  <span>Uso cookies só para estatísticas de acesso.</span>
+  <button onclick="try{localStorage.setItem('cookies-ok','1')}catch(e){};this.parentNode.style.display='none'" style="background:#fff;color:#222;border:0;border-radius:6px;padding:6px 12px;cursor:pointer;">OK</button>
+</div>
+<script>
+  try { if (!localStorage.getItem('cookies-ok')) document.getElementById('aviso-cookies').style.display = 'flex'; }
+  catch(e) { document.getElementById('aviso-cookies').style.display = 'flex'; }
+</script>
 </body>
 </html>
