@@ -350,7 +350,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       var pt=Math.min(1,Math.max(0,(top-rc.top)/total));
       sp+=(pt-sp)*.14;
       var x=Math.min(1,(1-Math.abs(2*sp-1))/.55), t=x*x*(3-2*x);
-      cam.position.z=7.4+t*2.6;
+      cam.position.z=5.4+t*2.6;
       var idx=0; while(idx<E.length-1&&sp>=E[idx]) idx++;
       if(idx!==last){ last=idx; caps.forEach(function(cp,j){ cp.classList.toggle('on',j===idx); }); }
       var keys=K[idx];
