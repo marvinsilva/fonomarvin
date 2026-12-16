@@ -7,7 +7,7 @@
 <meta name="description" content="Fonoaudiólogo especializado em disfagia em adultos e idosos. Atendimento presencial em Moinhos de Vento e domiciliar em Porto Alegre.">
 <meta property="og:title" content="Marvin Azevedo Silva | Fonoaudiólogo em disfagia">
 <meta property="og:description" content="Avaliação e reabilitação da deglutição em adultos e idosos. Presencial e domiciliar em Porto Alegre.">
-<meta property="og:image" content="img/marvin.jpg">
+<meta property="og:image" content="https://marvinazevedo.com.br/img/marvin.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/laringe.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -185,6 +185,187 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   </div>
 </section>
 
+<!-- ===== Seção 3D realista da laringe (modelo GLB). Cole ANTES de <section id="atendimento"> =====
+     Requer o arquivo models/larynx.glb no repositório (veja as instruções). -->
+<style>
+.lx{background:var(--ink);color:#eef3f1;height:480vh;position:relative;padding:0}
+.lx .stick{position:sticky;top:68px;height:calc(100vh - 68px);height:calc(100svh - 68px);display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:32px;overflow:hidden}
+.lx .caps{display:grid}
+.lx .cap{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s;pointer-events:none}
+.lx .cap.on{opacity:1;transform:none;pointer-events:auto}
+.lx .n{display:block;font-size:13px;letter-spacing:.04em;color:#8fb3a6;margin-bottom:12px}
+.lx .cap :is(h2,h3){font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.2vw,38px);line-height:1.15;color:#fff;max-width:16ch}
+.lx .cap p{margin-top:16px;color:#b8c8c2;max-width:44ch}
+.lx .cap .btn{margin-top:24px;background:#fff;color:var(--ink)}
+.lx .stage{position:relative;height:100%;min-height:0}
+.lx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lx .legend{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:12px;line-height:1.4;color:#8fa6a0}
+.lx .fig{display:none}
+.lx.static{height:auto;padding:72px 0}
+.lx.static .stick{position:static;height:auto;overflow:visible}
+.lx.static .caps{display:flex;flex-direction:column;gap:36px}
+.lx.static .cap{opacity:1;transform:none;pointer-events:auto}
+.lx.static canvas,.lx.static .legend{display:none}
+.lx.static .stage{height:auto}
+.lx.static .fig{display:block;margin:auto;width:min(280px,70%);filter:invert(1);opacity:.85}
+@media (max-width:860px){
+  .lx{height:420vh}
+  .lx .stick{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:6px;padding-bottom:18px}
+  .lx .stage{order:-1}
+  .lx .cap :is(h2,h3){font-size:23px;max-width:none}
+  .lx .cap p{margin-top:10px;font-size:16px}
+  .lx .cap .btn{margin-top:14px}
+}
+</style>
+
+<section id="laringe3d" class="lx" aria-label="Anatomia da laringe">
+  <div class="wrap stick">
+    <div class="caps">
+      <article class="cap on"><span class="n">1 de 7</span><h2>Uma estrutura pequena, com duas funções essenciais</h2><p>A laringe fica no pescoço, entre a garganta e a traqueia. Ela produz a voz e protege as vias aéreas quando engolimos. Role a página para vê-la se separar.</p></article>
+      <article class="cap"><span class="n">2 de 7</span><h3>Osso hioide e epiglote</h3><p>O hioide sustenta a laringe e sobe e avança ao engolir. A epiglote se inclina e ajuda a proteger a entrada da via aérea.</p></article>
+      <article class="cap"><span class="n">3 de 7</span><h3>Cartilagens tireóidea e cricóidea</h3><p>Formam o esqueleto da laringe. A tireóidea é a saliência conhecida como pomo de Adão. A cricóidea é um anel completo logo abaixo dela.</p></article>
+      <article class="cap"><span class="n">4 de 7</span><h3>Aritenóideas e pregas vocais</h3><p>As aritenóideas se movem sobre a cricóidea e levam as pregas vocais junto. Elas se aproximam para produzir a voz e se fecham ao engolir, impedindo que alimento e líquido sigam para o pulmão.</p></article>
+      <article class="cap"><span class="n">5 de 7</span><h3>Músculos intrínsecos</h3><p>Abrem, fecham e tensionam as pregas vocais. Funcionam junto com músculos do pescoço que elevam a laringe durante a deglutição.</p></article>
+      <article class="cap"><span class="n">6 de 7</span><h3>Traqueia</h3><p>Tubo sustentado por anéis de cartilagem, que leva o ar até os pulmões. Quando alimento ou líquido entra por aqui, falamos em aspiração.</p></article>
+      <article class="cap"><span class="n">7 de 7</span><h3>Quando a coordenação falha</h3><p>Na disfagia, esses movimentos perdem coordenação ou força. A avaliação fonoaudiológica identifica o que está falhando e orienta como comer e beber com mais segurança.</p><a class="btn" href="#contato">Agendar avaliação</a></article>
+    </div>
+    <div class="stage">
+      <canvas role="img" aria-label="Modelo 3D anatômico da laringe que se separa em partes conforme a página é rolada"></canvas>
+      <img class="fig" src="img/laringe.png" alt="Desenho em traço da laringe e da traqueia" loading="lazy">
+      <p class="legend">Carregando modelo…</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var MODEL='models/larynx.glb';
+  var CREDIT='Modelo: BodyParts3D / Anatomography © DBCLS, CC BY-SA 2.1 JP, adaptado por OrganUI. Sem mucosa nem estruturas vizinhas.';
+
+  /* Elementos FJ do BodyParts3D -> estrutura (nomes dos nós do GLB costumam seguir um dos dois) */
+  var FJ={'hyoid-bone':[2772],'thyroid-cartilage':[2808],'cricoid-cartilage':[2769],'epiglottis':[2770],
+    'arytenoid-cartilages':[2792,2775],'corniculate-cuneiform-cartilages':[2793,2776,2795,2773],
+    'thyrohyoid-membrane':[2804,2786,2790,2797,2779],'cricothyroid-ligament':[2789],'conus-elasticus':[2794,2777],
+    'vocal-ligaments':[2805,2787],'epiglottic-ligaments':[2771,2807],'cricothyroid-muscle':[2801,2783,2799,2781],
+    'posterior-crico-arytenoid':[2800,2782],'lateral-crico-arytenoid':[2796,2778],'arytenoid-muscles':[2809,2798,2780],
+    'thyro-arytenoid':[2802,2803,2784,2785],'vocalis':[2806,2788],'aryepiglottic-muscle':[2791,2774],
+    'trachea':[2541],'thyroid-gland':[3672,3671,3670]};
+
+  /* Quanto cada estrutura se afasta (unidades relativas à altura da laringe = 2,5). x é espelhado para os dois lados.
+     y = para cima, z = para a frente (anterior). AJUSTE AQUI se algo ficar sobreposto ou longe demais. */
+  var OFF={'hyoid-bone':[0,1.5,.2],'thyrohyoid-membrane':[0,1.2,.25],'epiglottis':[0,1.0,-.6],'epiglottic-ligaments':[0,.8,-.4],
+    'aryepiglottic-muscle':[.5,.7,-.3],'corniculate-cuneiform-cartilages':[.5,.6,-.5],'thyroid-cartilage':[0,.2,1.3],
+    'thyroid-gland':[0,-.5,1.5],'cricothyroid-muscle':[.9,-.2,1.0],'cricothyroid-ligament':[0,-.3,1.1],
+    'arytenoid-cartilages':[.5,.45,-.7],'arytenoid-muscles':[0,.2,-1.0],'posterior-crico-arytenoid':[.6,-.1,-1.2],
+    'lateral-crico-arytenoid':[.9,0,-.2],'thyro-arytenoid':[1.0,.15,.4],'vocalis':[.55,.3,.5],'vocal-ligaments':[.4,.45,.3],
+    'conus-elasticus':[.7,-.3,.1],'cricoid-cartilage':[0,-.55,-.2],'trachea':[0,-1.6,0]};
+
+  var CARTILAGE=['hyoid-bone','thyroid-cartilage','cricoid-cartilage','epiglottis','arytenoid-cartilages','corniculate-cuneiform-cartilages'];
+  var LIGAMENT=['thyrohyoid-membrane','cricothyroid-ligament','conus-elasticus','vocal-ligaments','epiglottic-ligaments'];
+  var MUSCLE=['cricothyroid-muscle','posterior-crico-arytenoid','lateral-crico-arytenoid','arytenoid-muscles','thyro-arytenoid','vocalis','aryepiglottic-muscle'];
+  var K=[[],['hyoid-bone','thyrohyoid-membrane','epiglottis','epiglottic-ligaments'],['thyroid-cartilage','cricoid-cartilage','cricothyroid-ligament'],
+    ['arytenoid-cartilages','corniculate-cuneiform-cartilages','vocal-ligaments','vocalis'],MUSCLE,['trachea'],[]];
+  var E=[.12,.27,.42,.57,.72,.87,1.01];
+
+  var sec=document.getElementById('laringe3d'); if(!sec) return;
+  var stick=sec.querySelector('.stick'), cv=sec.querySelector('canvas'), legend=sec.querySelector('.legend'), caps=[].slice.call(sec.querySelectorAll('.cap'));
+  function still(){ sec.classList.add('static'); }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ still(); return; }
+
+  function loadJS(src,cb){ var s=document.createElement('script'); s.src=src; s.onload=cb; s.onerror=still; document.head.appendChild(s); }
+  var started=false;
+  new IntersectionObserver(function(es){
+    if(!es[0].isIntersecting||started) return; started=true;
+    loadJS('https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',function(){
+      loadJS('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js',function(){
+        new THREE.GLTFLoader().load(MODEL,function(g){ try{ build(g); }catch(e){ console.error(e); still(); } },
+          function(p){ if(p.total) legend.textContent='Carregando modelo… '+Math.round(p.loaded/p.total*100)+'%'; },
+          function(e){ console.error('[laringe3d] falha ao carregar '+MODEL,e); still(); });
+      });
+    });
+  },{rootMargin:'800px 0px'}).observe(sec);
+
+  function keyOfName(n){
+    if(!n) return null;
+    var m=/FJ0*(\d+)/i.exec(n);
+    if(m){ var id=+m[1]; for(var k in FJ) if(FJ[k].indexOf(id)>-1) return k; }
+    n=n.toLowerCase().replace(/[_\s.]+/g,'-');
+    for(var s in FJ) if(n.indexOf(s)>-1) return s;
+    return null;
+  }
+  function keyOf(o){
+    for(var n=o;n;n=n.parent){ var k=keyOfName(n.name); if(k) return k; }
+    return o.material?keyOfName(o.material.name):null;
+  }
+
+  function build(gltf){
+    var T=THREE;
+    var r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+    r.setPixelRatio(Math.min(devicePixelRatio,2));
+    var scene=new T.Scene(), cam=new T.PerspectiveCamera(38,1,.1,80);
+    cam.position.set(0,.2,11); cam.lookAt(0,0,0);
+    scene.add(new T.HemisphereLight(0xffffff,0x3a5560,.95));
+    var d1=new T.DirectionalLight(0xffffff,.9); d1.position.set(3,5,6); scene.add(d1);
+    var d2=new T.DirectionalLight(0x9fc5ba,.5); d2.position.set(-4,2,-5); scene.add(d2);
+    function size(){ var w=cv.clientWidth,h=cv.clientHeight; if(!w||!h) return; r.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); }
+    new ResizeObserver(size).observe(cv); size();
+
+    var root=new T.Group(); scene.add(root);
+    gltf.scene.updateMatrixWorld(true);
+    var found=[]; gltf.scene.traverse(function(o){ if(o.isMesh) found.push({m:o,k:keyOf(o)}); });
+    found.forEach(function(f){ root.attach(f.m); });
+    root.updateMatrixWorld(true);
+    var box=new T.Box3().setFromObject(root), c=box.getCenter(new T.Vector3()), h=box.getSize(new T.Vector3()).y, k=h/2.5;
+    root.scale.setScalar(1/k);
+
+    var P=[], un=[];
+    found.forEach(function(f){
+      var m=f.m, key=f.k;
+      var ct=new T.Box3().setFromObject(m).getCenter(new T.Vector3()).sub(c);
+      m.position.sub(c);
+      var col=0xcfd8d4, op=0;
+      if(CARTILAGE.indexOf(key)>-1) col=key==='hyoid-bone'?0xddd5bd:0xe8e1cf;
+      else if(LIGAMENT.indexOf(key)>-1) col=key==='vocal-ligaments'?0xf0e9dc:0xd9cdb0;
+      else if(MUSCLE.indexOf(key)>-1) col=0xa8554f;
+      else if(key==='trachea') col=0xd7e3de;
+      else if(key==='thyroid-gland') col=0xb5766f;
+      if(key==='thyroid-cartilage') op=.62;
+      var mat=new T.MeshStandardMaterial({color:col,roughness:.55,metalness:0,side:T.DoubleSide,emissive:0x2f9e80,emissiveIntensity:0});
+      if(op){ mat.transparent=true; mat.opacity=op; mat.depthWrite=false; }
+      m.material=mat;
+      var off;
+      if(key&&OFF[key]){ var o=OFF[key], sx=Math.abs(ct.x)>.04*h?(ct.x>0?1:-1):0; off=new T.Vector3(o[0]*sx*k,o[1]*k,o[2]*k); }
+      else { un.push(m.name||'(sem nome)'); var d=ct.clone(); d.y*=1.5; if(d.length()<1e-4) d.set(0,1,0); off=d.normalize().multiplyScalar(1.1*k); }
+      P.push({m:m,mat:mat,key:key,base:m.position.clone(),off:off,hl:0});
+    });
+    if(un.length) console.info('[laringe3d] partes sem correspondência (afastamento radial):',un);
+    if(un.length===P.length) console.warn('[laringe3d] nenhum nome reconhecido; veja os nomes dos nós do GLB.');
+    legend.textContent=CREDIT;
+
+    var top=parseFloat(getComputedStyle(stick).top)||0, sp=0, vis=false, raf=0, last=-1;
+    new IntersectionObserver(function(e){ vis=e[0].isIntersecting; if(vis&&!raf) raf=requestAnimationFrame(tick); }).observe(sec);
+    function tick(){
+      raf=0;
+      var rc=sec.getBoundingClientRect(), total=rc.height-stick.clientHeight;
+      var pt=Math.min(1,Math.max(0,(top-rc.top)/total));
+      sp+=(pt-sp)*.14;
+      var x=Math.min(1,(1-Math.abs(2*sp-1))/.55), t=x*x*(3-2*x);
+      var idx=0; while(idx<E.length-1&&sp>=E[idx]) idx++;
+      if(idx!==last){ last=idx; caps.forEach(function(cp,j){ cp.classList.toggle('on',j===idx); }); }
+      var keys=K[idx];
+      root.rotation.y=-.5+sp*5.2; root.rotation.x=.12;
+      P.forEach(function(o){
+        o.m.position.copy(o.off).multiplyScalar(t).add(o.base);
+        o.hl+=((keys.indexOf(o.key)>-1?1:0)-o.hl)*.12;
+        o.mat.emissiveIntensity=o.hl*.55;
+      });
+      r.render(scene,cam);
+      if(vis) raf=requestAnimationFrame(tick);
+    }
+  }
+})();
+</script>
+  
 <section id="atendimento">
   <div class="wrap">
     <h2>Como é o atendimento</h2>
